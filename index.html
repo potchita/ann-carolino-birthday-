@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ann Carolino | 80s Birthday!</title>
+<title>Ann Carolino | 80s Birthday Bash</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -27,7 +27,7 @@ html {
 body {
   margin: 0;
   background: #0c1012;
-  color: #ffffff;
+  color: white;
   font-family: 'Montserrat', Arial, sans-serif;
   text-align: center;
 }
@@ -37,44 +37,48 @@ main {
   margin: auto;
 }
 
-/* VIDEO BACKGROUND */
+/* PINTEREST VIDEO BACKGROUND */
 
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: 750px;
   padding: 70px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  isolation: isolate;
-  background: #0c1012 url('disco.png') center / cover no-repeat;
+  background: #0c1012;
 }
 
-.video-bg {
+.video-frame {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 0;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.20);
-  z-index: -1;
+.video-frame iframe {
+  width: 345px;
+  height: 714px;
+  max-width: 100%;
+  border: none;
 }
 
 .hero-content {
   position: relative;
-  width: 100%;
   z-index: 2;
+  width: 100%;
+  pointer-events: none;
 }
 
-/* INVITATION TYPOGRAPHY */
+.hero-content a {
+  pointer-events: auto;
+}
+
+/* SIGNATURE FONT */
 
 .tag {
   color: white;
@@ -82,20 +86,21 @@ main {
   font-weight: 400;
   letter-spacing: 6px;
   margin-bottom: 30px;
+  text-shadow: 0 2px 8px black;
 }
 
 h1 {
   font-family: 'RetroSignature', 'Allura', cursive;
-  font-size: clamp(65px, 15vw, 140px);
+  font-size: clamp(75px, 17vw, 140px);
   font-weight: normal;
   line-height: 0.95;
-  color: #ffffff;
+  color: white;
   margin: 30px 0;
-  text-shadow: 0 2px 15px rgba(0,0,0,0.35);
+  text-shadow: 0 2px 15px rgba(0,0,0,.7);
 }
 
 h2 {
-  color: #ffffff;
+  color: white;
   font-weight: 400;
   font-size: 20px;
   letter-spacing: 4px;
@@ -107,12 +112,17 @@ h2 {
   font-size: 16px;
   letter-spacing: 5px;
   margin-top: 65px;
+  text-shadow: 0 2px 8px black;
 }
 
 p {
   font-size: 14px;
   line-height: 1.9;
   font-weight: 300;
+}
+
+.hero p {
+  text-shadow: 0 2px 8px black;
 }
 
 .date {
@@ -125,7 +135,7 @@ p {
 
 section {
   background: #121212;
-  color: #ffffff;
+  color: white;
   margin: 25px 18px;
   padding: 45px 22px;
   border: 1px solid #75201e;
@@ -148,7 +158,7 @@ a.button {
   display: inline-block;
   margin-top: 20px;
   padding: 16px 28px;
-  background: transparent;
+  background: rgba(0,0,0,.35);
   color: white;
   text-decoration: none;
   font-size: 11px;
@@ -159,8 +169,8 @@ a.button {
 }
 
 a.button:hover {
-  background: #ffffff;
-  color: #111111;
+  background: white;
+  color: #111;
 }
 
 footer {
@@ -174,13 +184,14 @@ footer {
 /* MOBILE RESPONSIVE */
 
 @media(max-width:600px) {
+
   .hero {
-    min-height: 100svh;
-    padding: 60px 15px;
+    min-height: 750px;
+    padding: 55px 15px;
   }
 
   h1 {
-    font-size: clamp(65px, 19vw, 100px);
+    font-size: clamp(65px, 19vw, 105px);
   }
 
   .hero h2 {
@@ -191,16 +202,7 @@ footer {
   .tag {
     letter-spacing: 4px;
   }
-}
 
-@media(prefers-reduced-motion: reduce) {
-  .video-bg {
-    display: none;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 </style>
@@ -209,20 +211,23 @@ footer {
 <body>
 <main>
 
-<!-- VIDEO INVITATION -->
+<!-- PINTEREST VIDEO INVITATION -->
 
 <div class="hero">
 
-  <video class="video-bg"
-    autoplay
-    muted
-    loop
-    playsinline
-    poster="disco.png">
+  <div class="video-frame">
 
-    <source src="disco.mp4" type="video/mp4">
+    <iframe
+      src="https://assets.pinterest.com/ext/embed.html?id=279926933086618468"
+      height="714"
+      width="345"
+      frameborder="0"
+      scrolling="no"
+      allow="autoplay; fullscreen"
+      title="Disco Ball Video">
+    </iframe>
 
-  </video>
+  </div>
 
   <div class="hero-content">
 
