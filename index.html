@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-
 @font-face {
   font-family: 'RetroSignature';
   src: url('RetroSignature.otf') format('opentype');
@@ -37,7 +35,7 @@ main {
   margin: auto;
 }
 
-/* FIRST PAGE */
+/* PAGE 1 */
 
 .hero {
   position: relative;
@@ -45,15 +43,8 @@ main {
   padding: 0 20px 65px;
   overflow: hidden;
   background:
-    radial-gradient(
-      ellipse at 50% 25%,
-      #480910 0%,
-      #190306 45%,
-      #080304 85%
-    );
+    radial-gradient(ellipse at 50% 25%, #480910 0%, #190306 45%, #080304 85%);
 }
-
-/* REALISTIC ROTATING 3D DISCO BALL */
 
 .disco-stage {
   position: relative;
@@ -72,8 +63,6 @@ main {
   position: relative;
   z-index: 2;
 }
-
-/* SIGNATURE TYPOGRAPHY */
 
 .tag {
   font-size: 11px;
@@ -125,7 +114,7 @@ p {
   margin: 25px 0;
 }
 
-/* SECOND PAGE — NO TELEPHONE */
+/* PAGE 2 - REALISTIC 3D TELEPHONE */
 
 section {
   position: relative;
@@ -137,54 +126,100 @@ section {
   border: 1px solid #65242a;
 }
 
-.second-page {
-  min-height: 650px;
+.telephone-page {
+  margin: 0;
+  border: none;
+  min-height: 840px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0;
-  border: none;
+  padding: 55px 22px 70px;
   background:
-    radial-gradient(
-      ellipse at center,
-      #4a0a13 0%,
-      #210509 48%,
-      #080304 100%
-    );
+    radial-gradient(circle at 50% 22%, rgba(114, 15, 28, 0.55), transparent 30%),
+    radial-gradient(circle at 50% 70%, rgba(38, 5, 10, 0.5), transparent 50%),
+    linear-gradient(to bottom, #3f0912 0%, #190306 48%, #070203 100%);
 }
 
-.second-content {
+.telephone-content {
   position: relative;
   width: 100%;
   z-index: 2;
 }
 
-section h2 {
+.telephone-content h2 {
   font-family: 'RetroSignature', 'Allura', cursive;
-  font-size: 52px;
+  font-size: clamp(58px, 12vw, 92px);
   font-weight: normal;
   letter-spacing: 0;
   text-transform: none;
-  margin-top: 0;
+  margin: 18px 0 18px;
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0,0,0,.32);
 }
 
-.second-content h2 {
-  font-size: clamp(60px, 13vw, 95px);
-  margin-bottom: 30px;
+.phone-stage {
+  position: relative;
+  width: min(520px, 100%);
+  margin: 0 auto 18px;
+  padding-top: 8px;
+  animation: phoneFloat 4s ease-in-out infinite;
+}
+
+.phone-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  filter: drop-shadow(0 24px 30px rgba(0,0,0,.45));
+}
+
+.phone-scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.phone-ring {
+  transform-origin: 50% 46%;
+  animation: subtleRing 4s ease-in-out infinite;
+}
+
+.shine {
+  animation: glitter 2.8s ease-in-out infinite;
+}
+
+.shine.delay1 {
+  animation-delay: .7s;
+}
+
+.shine.delay2 {
+  animation-delay: 1.4s;
+}
+
+.telephone-glow {
+  position: absolute;
+  inset: auto 50% 8px;
+  transform: translateX(-50%);
+  width: 72%;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(145,0,18,.55), rgba(0,0,0,0) 70%);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.month {
+  font-size: 14px;
+  letter-spacing: 7px;
+  margin-top: 15px;
+  margin-bottom: 6px;
 }
 
 .big-date {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 115px;
+  font-size: clamp(80px, 16vw, 118px);
   font-weight: 400;
   line-height: 1;
-  margin: 15px 0;
-}
-
-.month {
-  font-size: 15px;
-  letter-spacing: 7px;
-  margin-bottom: 10px;
+  margin: 10px 0;
 }
 
 .details {
@@ -198,7 +233,16 @@ section h2 {
   font-size: 14px;
 }
 
-/* CLASSIC BUTTONS */
+/* OTHER SECTIONS */
+
+section h2 {
+  font-family: 'RetroSignature', 'Allura', cursive;
+  font-size: 52px;
+  font-weight: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 0;
+}
 
 a.button {
   display: inline-block;
@@ -219,8 +263,6 @@ a.button:hover {
   color: #210609;
 }
 
-/* FOOTER */
-
 footer {
   padding: 40px 15px;
   color: #b89995;
@@ -229,10 +271,49 @@ footer {
   line-height: 2;
 }
 
-/* MOBILE VIEW */
+/* ANIMATION */
+
+@keyframes phoneFloat {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes subtleRing {
+  0%, 86%, 100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-2.2deg);
+  }
+  91% {
+    transform: rotate(2deg);
+  }
+  94% {
+    transform: rotate(-1.4deg);
+  }
+  97% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes glitter {
+  0%,100% {
+    opacity: .3;
+    transform: scale(.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* MOBILE */
 
 @media(max-width:600px) {
-
   .disco-stage {
     height: 305px;
   }
@@ -254,18 +335,35 @@ footer {
     font-size: 43px;
   }
 
-  .big-date {
-    font-size: 95px;
+  .telephone-page {
+    min-height: 780px;
+    padding: 50px 16px 65px;
   }
 
+  .telephone-content h2 {
+    font-size: clamp(52px, 14vw, 74px);
+  }
+
+  .big-date {
+    font-size: clamp(72px, 18vw, 100px);
+  }
+
+  .month {
+    letter-spacing: 5px;
+  }
 }
 
 @media(prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
+  .phone-stage,
+  .phone-ring,
+  .shine {
+    animation: none !important;
+  }
+}
 </style>
 </head>
 
@@ -281,7 +379,6 @@ footer {
   </div>
 
   <div class="hero-content">
-
     <p class="tag">YOU'RE INVITED</p>
 
     <h1>Ann<br>Carolino</h1>
@@ -307,16 +404,275 @@ footer {
     <a class="button" href="#details">
       LET'S PARTY
     </a>
-
   </div>
 
 </div>
 
-<!-- PAGE 2: SAVE THE DATE -->
+<!-- PAGE 2: TELEPHONE SAVE THE DATE -->
 
-<section id="details" class="second-page">
+<section id="details" class="telephone-page">
 
-  <div class="second-content">
+  <div class="telephone-content">
+
+    <div class="phone-stage">
+
+      <div class="telephone-glow"></div>
+
+      <div class="phone-scene">
+
+        <svg viewBox="0 0 700 700" aria-hidden="true">
+          <defs>
+            <linearGradient id="bodyRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff6a6f"/>
+              <stop offset="18%" stop-color="#d71b26"/>
+              <stop offset="48%" stop-color="#a50818"/>
+              <stop offset="74%" stop-color="#7c0511"/>
+              <stop offset="100%" stop-color="#4b0209"/>
+            </linearGradient>
+
+            <linearGradient id="bodyDarkRed" x1="0" y1="0" x2="0.9" y2="1">
+              <stop offset="0%" stop-color="#cb1521"/>
+              <stop offset="35%" stop-color="#900916"/>
+              <stop offset="100%" stop-color="#56020a"/>
+            </linearGradient>
+
+            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="14%" stop-color="#cfd3d7"/>
+              <stop offset="38%" stop-color="#8c929a"/>
+              <stop offset="52%" stop-color="#f2f4f6"/>
+              <stop offset="71%" stop-color="#8e939a"/>
+              <stop offset="100%" stop-color="#d8dde0"/>
+            </linearGradient>
+
+            <radialGradient id="highlightSoft" cx="30%" cy="24%" r="70%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.92)"/>
+              <stop offset="18%" stop-color="rgba(255,255,255,0.45)"/>
+              <stop offset="40%" stop-color="rgba(255,255,255,0.14)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+
+            <radialGradient id="dialCenter" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#f7f8fa"/>
+              <stop offset="32%" stop-color="#c8ced4"/>
+              <stop offset="70%" stop-color="#8a9096"/>
+              <stop offset="100%" stop-color="#5d6268"/>
+            </radialGradient>
+
+            <filter id="phoneShadow" x="-30%" y="-30%" width="160%" height="180%">
+              <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.42"/>
+            </filter>
+
+            <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            <filter id="sparkleGlow" x="-120%" y="-120%" width="340%" height="340%">
+              <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.75"/>
+              <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#ff6a6a" flood-opacity="0.45"/>
+            </filter>
+          </defs>
+
+          <!-- coiled cord -->
+          <g opacity="0.92">
+            <path d="M525 285
+                     C576 290, 598 312, 598 345
+                     C598 380, 573 397, 546 403
+                     C520 409, 505 423, 505 441
+                     C505 463, 526 477, 552 483
+                     C575 488, 591 502, 590 520"
+                  fill="none"
+                  stroke="url(#chrome)"
+                  stroke-width="7"
+                  stroke-linecap="round"/>
+            <path d="M520 292
+                     C569 297, 589 317, 589 345
+                     C589 372, 568 388, 543 393
+                     C515 399, 494 416, 494 440
+                     C494 468, 521 487, 550 493
+                     C580 499, 602 515, 602 540"
+                  fill="none"
+                  stroke="#7c7f85"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  opacity=".55"/>
+          </g>
+
+          <g class="phone-ring" filter="url(#phoneShadow)">
+            <!-- body base -->
+            <path d="M160 455
+                     C160 372, 210 322, 349 322
+                     C489 322, 540 373, 540 455
+                     L540 503
+                     C540 528, 520 548, 493 548
+                     L207 548
+                     C180 548, 160 528, 160 503
+                     Z"
+                  fill="url(#bodyDarkRed)"/>
+
+            <!-- body top -->
+            <path d="M200 446
+                     C212 385, 256 346, 350 346
+                     C444 346, 488 385, 500 446
+                     C471 459, 429 468, 350 468
+                     C272 468, 228 459, 200 446 Z"
+                  fill="url(#bodyRed)"/>
+
+            <!-- left side volume -->
+            <path d="M195 448
+                     C182 460, 172 478, 170 500
+                     C168 523, 177 536, 198 541
+                     L229 547
+                     C211 532, 203 504, 205 471
+                     C205 462, 203 454, 195 448 Z"
+                  fill="#69030c"
+                  opacity=".8"/>
+
+            <!-- right side volume -->
+            <path d="M505 448
+                     C518 460, 528 478, 530 500
+                     C532 523, 523 536, 502 541
+                     L471 547
+                     C489 532, 497 504, 495 471
+                     C495 462, 497 454, 505 448 Z"
+                  fill="#69030c"
+                  opacity=".8"/>
+
+            <!-- body front glossy highlight -->
+            <ellipse cx="350" cy="390" rx="120" ry="52" fill="url(#highlightSoft)" opacity=".46"/>
+
+            <!-- handset -->
+            <path d="M234 184
+                     C244 145, 276 121, 317 121
+                     L384 121
+                     C426 121, 459 145, 468 184
+                     C472 202, 466 219, 453 232
+                     C437 248, 413 256, 388 256
+                     L314 256
+                     C289 256, 265 248, 249 232
+                     C236 219, 230 202, 234 184 Z"
+                  fill="url(#bodyRed)"/>
+
+            <!-- handset left ear -->
+            <ellipse cx="284" cy="185" rx="52" ry="50" fill="url(#bodyDarkRed)"/>
+            <ellipse cx="284" cy="185" rx="37" ry="35" fill="url(#bodyRed)"/>
+            <ellipse cx="284" cy="185" rx="22" ry="20" fill="#350205"/>
+
+            <!-- handset right ear -->
+            <ellipse cx="418" cy="185" rx="52" ry="50" fill="url(#bodyDarkRed)"/>
+            <ellipse cx="418" cy="185" rx="37" ry="35" fill="url(#bodyRed)"/>
+            <ellipse cx="418" cy="185" rx="22" ry="20" fill="#350205"/>
+
+            <!-- handset shine -->
+            <path d="M275 147
+                     C297 131, 330 126, 364 126
+                     C392 126, 422 130, 439 141
+                     C419 137, 395 135, 365 135
+                     C327 135, 297 139, 275 147 Z"
+                  fill="#ffd4d6"
+                  opacity=".45"/>
+
+            <!-- support -->
+            <path d="M318 265
+                     C318 247, 332 234, 350 234
+                     C368 234, 382 247, 382 265
+                     L382 319
+                     C370 316, 360 315, 350 315
+                     C340 315, 330 316, 318 319 Z"
+                  fill="url(#bodyDarkRed)"/>
+
+            <!-- dial outer metal -->
+            <circle cx="350" cy="436" r="99" fill="url(#chrome)"/>
+            <circle cx="350" cy="436" r="90" fill="#9ea5ad"/>
+            <circle cx="350" cy="436" r="83" fill="url(#dialCenter)"/>
+
+            <!-- dial finger wheel -->
+            <circle cx="350" cy="436" r="70" fill="rgba(255,255,255,.12)"/>
+            <circle cx="350" cy="436" r="64" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+
+            <!-- finger stop -->
+            <path d="M417 492
+                     C426 492, 433 499, 433 508
+                     C433 517, 426 524, 417 524
+                     L401 524
+                     C392 524, 386 517, 386 508
+                     C386 499, 392 492, 401 492 Z"
+                  fill="url(#chrome)"/>
+
+            <!-- center badge -->
+            <circle cx="350" cy="436" r="31" fill="#f7f3ef"/>
+            <circle cx="350" cy="436" r="27" fill="#ffffff"/>
+            <text x="350" y="429" text-anchor="middle" font-size="10" fill="#8b1620" style="font-family:Montserrat,sans-serif; letter-spacing:1px;">ANN</text>
+            <text x="350" y="443" text-anchor="middle" font-size="8" fill="#8b1620" style="font-family:Montserrat,sans-serif; letter-spacing:1px;">CAROLINO</text>
+            <text x="350" y="455" text-anchor="middle" font-size="6.8" fill="#8b1620" style="font-family:Montserrat,sans-serif; letter-spacing:1px;">80'S BASH</text>
+
+            <!-- dial holes -->
+            <g fill="#2a0206" stroke="rgba(255,255,255,.16)" stroke-width="1.6">
+              <circle cx="350" cy="366" r="13"/>
+              <circle cx="391" cy="376" r="13"/>
+              <circle cx="421" cy="405" r="13"/>
+              <circle cx="432" cy="446" r="13"/>
+              <circle cx="421" cy="487" r="13"/>
+              <circle cx="391" cy="516" r="13"/>
+              <circle cx="350" cy="526" r="13"/>
+              <circle cx="309" cy="516" r="13"/>
+              <circle cx="279" cy="487" r="13"/>
+              <circle cx="268" cy="446" r="13"/>
+            </g>
+
+            <!-- numbers -->
+            <g fill="#f5f3f1" font-size="13" style="font-family:Montserrat,sans-serif; font-weight:500;">
+              <text x="350" y="347" text-anchor="middle">1</text>
+              <text x="401" y="360" text-anchor="middle">2</text>
+              <text x="438" y="395" text-anchor="middle">3</text>
+              <text x="453" y="443" text-anchor="middle">4</text>
+              <text x="438" y="492" text-anchor="middle">5</text>
+              <text x="401" y="528" text-anchor="middle">6</text>
+              <text x="350" y="542" text-anchor="middle">7</text>
+              <text x="299" y="528" text-anchor="middle">8</text>
+              <text x="262" y="492" text-anchor="middle">9</text>
+              <text x="248" y="443" text-anchor="middle">0</text>
+            </g>
+
+            <!-- front lip -->
+            <path d="M214 531
+                     C258 541, 300 545, 350 545
+                     C400 545, 442 541, 486 531
+                     C468 543, 441 552, 350 552
+                     C259 552, 232 543, 214 531 Z"
+                  fill="rgba(255,255,255,.09)"/>
+
+            <!-- extra body highlight -->
+            <path d="M236 414
+                     C271 386, 316 373, 372 373
+                     C408 373, 445 381, 470 398
+                     C435 390, 401 386, 356 386
+                     C308 386, 268 394, 236 414 Z"
+                  fill="#ffd7d1"
+                  opacity=".14"/>
+          </g>
+
+          <!-- sparkles -->
+          <g class="shine" filter="url(#sparkleGlow)">
+            <path d="M145 190 L154 160 L163 190 L193 199 L163 208 L154 238 L145 208 L115 199 Z" fill="#fff8f0"/>
+          </g>
+
+          <g class="shine delay1" filter="url(#sparkleGlow)">
+            <path d="M548 246 L555 224 L562 246 L584 253 L562 260 L555 282 L548 260 L526 253 Z" fill="#fff8f0"/>
+          </g>
+
+          <g class="shine delay2" filter="url(#sparkleGlow)">
+            <path d="M532 515 L537 498 L542 515 L559 520 L542 525 L537 542 L532 525 L515 520 Z" fill="#fff8f0"/>
+          </g>
+        </svg>
+
+      </div>
+
+    </div>
 
     <h2>Save the Date</h2>
 
@@ -328,9 +684,7 @@ footer {
 
     <div class="gold-line"></div>
 
-    <p class="venue">
-      <b>CORK ELITE — ROOF DECK</b>
-    </p>
+    <p class="venue"><b>CORK ELITE — ROOF DECK</b></p>
 
     <p>
       W Fifth Building,<br>
@@ -403,7 +757,6 @@ footer {
 <!-- REALISTIC 3D DISCO BALL ENGINE -->
 
 <script>
-
 const canvas = document.getElementById('discoCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -413,15 +766,10 @@ const rows = 34;
 const tiles = [];
 const reflections = [];
 
-const reducedMotion = window.matchMedia(
-  '(prefers-reduced-motion: reduce)'
-).matches;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function resize() {
-
-  const dpr = Math.min(
-    window.devicePixelRatio || 1, 2
-  );
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   width = canvas.clientWidth;
   height = canvas.clientHeight;
@@ -436,83 +784,47 @@ function resize() {
   centerY = radius + 35;
 
   if (reducedMotion) render(0);
-
 }
 
 function seededRandom(n) {
-
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-
   return x - Math.floor(x);
-
 }
 
-/* BUILD SPHERICAL MIRROR TILES */
-
 for (let row = 0; row < rows; row++) {
-
-  const lat1 = -Math.PI / 2 +
-    row * Math.PI / rows;
-
-  const lat2 = -Math.PI / 2 +
-    (row + 1) * Math.PI / rows;
-
+  const lat1 = -Math.PI / 2 + row * Math.PI / rows;
+  const lat2 = -Math.PI / 2 + (row + 1) * Math.PI / rows;
   const midLat = (lat1 + lat2) / 2;
 
-  const columns = Math.max(
-    6,
-    Math.round(
-      rows * 2 * Math.cos(midLat)
-    )
-  );
+  const columns = Math.max(6, Math.round(rows * 2 * Math.cos(midLat)));
 
   for (let col = 0; col < columns; col++) {
-
     const lon1 = col * 2 * Math.PI / columns;
     const lon2 = (col + 1) * 2 * Math.PI / columns;
-
     const gap = .07;
 
     tiles.push({
-
       lat1: lat1 + (lat2 - lat1) * gap,
       lat2: lat2 - (lat2 - lat1) * gap,
-
       lon1: lon1 + (lon2 - lon1) * gap,
       lon2: lon2 - (lon2 - lon1) * gap,
-
       lat: midLat,
       lon: (lon1 + lon2) / 2,
-
-      variation: seededRandom(
-        row * 100 + col
-      )
-
+      variation: seededRandom(row * 100 + col)
     });
-
   }
-
 }
 
-/* AMBIENT REFLECTED LIGHT */
-
 for (let i = 0; i < 60; i++) {
-
   reflections.push({
-
     angle: seededRandom(i + 300) * Math.PI * 2,
     distance: 1.15 + seededRandom(i + 500) * 1.7,
     size: 1 + seededRandom(i + 700) * 3,
     phase: seededRandom(i + 900) * Math.PI * 2
-
   });
-
 }
 
-/* PROJECT 3D SPHERE TO SCREEN */
-
 function project(lat, lon, rotation) {
-
   const angle = lon + rotation;
 
   const x = Math.cos(lat) * Math.sin(angle);
@@ -520,22 +832,15 @@ function project(lat, lon, rotation) {
   const z = Math.cos(lat) * Math.cos(angle);
 
   return {
-
     x: centerX + x * radius,
     y: centerY - y * radius,
-
     nx: x,
     ny: y,
     nz: z
-
   };
-
 }
 
-/* LUXURY MIRROR REFLECTIONS */
-
 function tileColor(tile, normal, time) {
-
   const light = Math.max(
     0,
     normal.nx * -.55 +
@@ -550,58 +855,32 @@ function tileColor(tile, normal, time) {
     normal.nz * .5
   );
 
-  const flicker =
-    .8 + .2 * Math.sin(
-      time * .7 + tile.variation * 12
-    );
+  const flicker = .8 + .2 * Math.sin(time * .7 + tile.variation * 12);
 
   const brightness =
     (35 + light * 125 + secondLight * 55) *
     (.55 + tile.variation * .75) *
     flicker;
 
-  const specular =
-    Math.pow(light, 28) * 210;
+  const specular = Math.pow(light, 28) * 210;
+  const silver = tile.variation > .87 ? 65 : 0;
 
-  const silver =
-    tile.variation > .87 ? 65 : 0;
+  const red = Math.min(255, brightness * 1.35 + specular + silver);
+  const green = Math.min(255, brightness * .18 + specular * .9 + silver);
+  const blue = Math.min(255, brightness * .22 + specular * .85 + silver);
 
-  const red = Math.min(
-    255,
-    brightness * 1.35 + specular + silver
-  );
-
-  const green = Math.min(
-    255,
-    brightness * .18 + specular * .9 + silver
-  );
-
-  const blue = Math.min(
-    255,
-    brightness * .22 + specular * .85 + silver
-  );
-
-  return `rgb(${Math.round(red)},
-              ${Math.round(green)},
-              ${Math.round(blue)})`;
-
+  return `rgb(${Math.round(red)}, ${Math.round(green)}, ${Math.round(blue)})`;
 }
 
-/* DRAW STAR REFLECTION */
-
 function star(x, y, size, alpha) {
-
   ctx.save();
 
   ctx.globalAlpha = alpha;
-
   ctx.shadowColor = '#ff5044';
   ctx.shadowBlur = 16;
-
   ctx.fillStyle = '#fff4eb';
 
   ctx.beginPath();
-
   ctx.moveTo(x, y - size);
   ctx.lineTo(x + size * .12, y - size * .12);
   ctx.lineTo(x + size, y);
@@ -610,23 +889,16 @@ function star(x, y, size, alpha) {
   ctx.lineTo(x - size * .12, y + size * .12);
   ctx.lineTo(x - size, y);
   ctx.lineTo(x - size * .12, y - size * .12);
-
   ctx.closePath();
   ctx.fill();
 
   ctx.restore();
-
 }
 
-/* RENDER THE ROTATING DISCO BALL */
-
 function render(time) {
-
   ctx.clearRect(0, 0, width, height);
 
   const rotation = time * .24;
-
-  /* RED AMBIENT GLOW */
 
   const glow = ctx.createRadialGradient(
     centerX,
@@ -644,34 +916,22 @@ function render(time) {
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, width, height);
 
-  /* MOVING LIGHT REFLECTIONS */
-
   reflections.forEach(dot => {
-
     const angle = dot.angle + rotation * .3;
 
-    const x = centerX +
-      Math.cos(angle) * radius * dot.distance;
+    const x = centerX + Math.cos(angle) * radius * dot.distance;
+    const y = centerY + Math.sin(angle) * radius * dot.distance;
 
-    const y = centerY +
-      Math.sin(angle) * radius * dot.distance;
-
-    const opacity =
-      .12 + .3 *
-      (1 + Math.sin(time + dot.phase)) / 2;
+    const opacity = .12 + .3 * (1 + Math.sin(time + dot.phase)) / 2;
 
     ctx.fillStyle = `rgba(255,65,45,${opacity})`;
-
     ctx.shadowColor = '#ff241b';
     ctx.shadowBlur = 7;
 
     ctx.fillRect(x, y, dot.size, dot.size * .7);
-
   });
 
   ctx.shadowBlur = 0;
-
-  /* HANGING WIRE */
 
   ctx.strokeStyle = '#8d7772';
   ctx.lineWidth = 1;
@@ -681,54 +941,31 @@ function render(time) {
   ctx.lineTo(centerX, centerY - radius);
   ctx.stroke();
 
-  /* METALLIC TOP */
-
-  const cap = ctx.createLinearGradient(
-    centerX - 12, 0,
-    centerX + 12, 0
-  );
-
+  const cap = ctx.createLinearGradient(centerX - 12, 0, centerX + 12, 0);
   cap.addColorStop(0, '#342025');
   cap.addColorStop(.5, '#b7a19b');
   cap.addColorStop(1, '#382025');
 
   ctx.fillStyle = cap;
-
-  ctx.fillRect(
-    centerX - 10,
-    centerY - radius - 7,
-    20,
-    10
-  );
-
-  /* SPHERE BASE */
+  ctx.fillRect(centerX - 10, centerY - radius - 7, 20, 10);
 
   ctx.save();
 
   ctx.beginPath();
   ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-
   ctx.fillStyle = '#180407';
   ctx.fill();
   ctx.clip();
 
-  /* RENDER INDIVIDUAL 3D MIRRORS */
-
   for (const tile of tiles) {
-
-    const normal = project(
-      tile.lat, tile.lon, rotation
-    );
-
+    const normal = project(tile.lat, tile.lon, rotation);
     if (normal.nz <= 0) continue;
 
     const points = [
-
       project(tile.lat1, tile.lon1, rotation),
       project(tile.lat1, tile.lon2, rotation),
       project(tile.lat2, tile.lon2, rotation),
       project(tile.lat2, tile.lon1, rotation)
-
     ];
 
     if (points.some(p => p.nz < 0)) continue;
@@ -736,32 +973,22 @@ function render(time) {
     ctx.beginPath();
 
     points.forEach((point, i) => {
-
       if (i === 0) {
         ctx.moveTo(point.x, point.y);
       } else {
         ctx.lineTo(point.x, point.y);
       }
-
     });
 
     ctx.closePath();
 
-    ctx.fillStyle = tileColor(
-      tile, normal, time
-    );
-
+    ctx.fillStyle = tileColor(tile, normal, time);
     ctx.fill();
-
-    /* GLASS TILE EDGES */
 
     ctx.strokeStyle = 'rgba(255,220,210,.12)';
     ctx.lineWidth = .45;
     ctx.stroke();
-
   }
-
-  /* REALISTIC SPHERICAL SHADOW */
 
   const shading = ctx.createRadialGradient(
     centerX - radius * .25,
@@ -777,17 +1004,9 @@ function render(time) {
   shading.addColorStop(1, 'rgba(0,0,0,.7)');
 
   ctx.fillStyle = shading;
-
-  ctx.fillRect(
-    centerX - radius,
-    centerY - radius,
-    radius * 2,
-    radius * 2
-  );
+  ctx.fillRect(centerX - radius, centerY - radius, radius * 2, radius * 2);
 
   ctx.restore();
-
-  /* SUBTLE MIRROR GLINTS */
 
   star(
     centerX - radius * .53,
@@ -809,23 +1028,17 @@ function render(time) {
     7,
     .3 + .2 * Math.sin(time + 2)
   );
-
 }
-
-/* ANIMATION */
 
 let startTime = null;
 
 function animate(timestamp) {
-
   if (startTime === null) startTime = timestamp;
 
   const elapsed = (timestamp - startTime) / 1000;
 
   render(elapsed);
-
   requestAnimationFrame(animate);
-
 }
 
 window.addEventListener('resize', resize);
@@ -835,7 +1048,6 @@ resize();
 if (!reducedMotion) {
   requestAnimationFrame(animate);
 }
-
 </script>
 
 </body>
