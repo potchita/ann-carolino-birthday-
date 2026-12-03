@@ -4,16 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ann Carolino | 80s Birthday!</title>
+<title>Ann Carolino | 80s Birthday Bash</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 
 @font-face {
   font-family: 'RetroSignature';
   src: url('RetroSignature.otf') format('opentype');
-  font-weight: normal;
   font-display: swap;
 }
 
@@ -27,9 +26,9 @@ html {
 
 body {
   margin: 0;
-  background: #0c1012;
-  color: white;
-  font-family: 'Montserrat', Arial, sans-serif;
+  background: #080304;
+  color: #fff5ed;
+  font-family: 'Montserrat', sans-serif;
   text-align: center;
 }
 
@@ -38,126 +37,343 @@ main {
   margin: auto;
 }
 
-/* PINTEREST VIDEO BACKGROUND */
+/* FIRST PAGE */
 
 .hero {
   position: relative;
-  min-height: 750px;
-  padding: 60px 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 100svh;
+  padding: 0 20px 65px;
   overflow: hidden;
-  background: #0c1012;
-}
-
-.video-frame {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.video-frame iframe {
-  width: 345px;
-  height: 714px;
-  max-width: 100%;
-  border: none;
-  flex-shrink: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      #680c18 0%,
+      #290509 40%,
+      #080304 85%
+    );
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  width: 100%;
+}
+
+/* REALISTIC DISCO BALL */
+
+.disco-wrap {
+  position: relative;
+  width: 320px;
+  max-width: 100%;
+  height: 350px;
+  margin: auto;
+}
+
+.disco-string {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 65px;
+  background: linear-gradient(
+    to right,
+    #362121,
+    #bea49d,
+    #392525
+  );
+}
+
+.disco-cap {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 15px;
+  border-radius: 8px;
+  background: linear-gradient(
+    to right,
+    #241111,
+    #c39e91,
+    #4a2222
+  );
+}
+
+.disco-ball {
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #5c0911;
+  box-shadow:
+    0 0 50px rgba(255,30,40,.25),
+    0 0 100px rgba(190,0,25,.15),
+    0 20px 50px rgba(0,0,0,.7);
+}
+
+/* INDIVIDUAL MIRROR TILES */
+
+.mirror-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(28,1fr);
+  grid-template-rows: repeat(28,1fr);
+  gap: 1px;
+  background: #200306;
+}
+
+.mirror-tile {
+  background: var(--tile-color);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.18),
+    inset 1px 0 rgba(255,255,255,.08);
+  animation: mirrorShine 6s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+/* SPHERICAL LIGHTING */
+
+.disco-ball::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 29% 24%,
+      rgba(255,225,205,.85),
+      rgba(255,80,65,.18) 16%,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 43% 38%,
+      transparent 25%,
+      rgba(30,0,5,.15) 50%,
+      rgba(0,0,0,.85) 94%
+    );
+  box-shadow:
+    inset -20px -25px 40px rgba(0,0,0,.55);
   pointer-events: none;
 }
 
-.hero-content a {
-  pointer-events: auto;
+/* REFLECTED LIGHT */
+
+.light-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from 20deg at 50% 185px,
+    transparent 0deg 45deg,
+    rgba(255,40,30,.06) 45deg 48deg,
+    transparent 48deg 105deg,
+    rgba(255,40,30,.10) 105deg 110deg,
+    transparent 110deg 220deg,
+    rgba(255,60,40,.09) 220deg 225deg,
+    transparent 225deg 360deg
+  );
+  animation: ambientLight 12s ease-in-out infinite;
 }
 
-/* FONTS */
+.sparkle {
+  position: absolute;
+  z-index: 3;
+  color: #fff0e2;
+  text-shadow:
+    0 0 12px #ffffff,
+    0 0 30px #ff4838;
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.sparkle.one {
+  top: 99px;
+  left: 61px;
+  font-size: 42px;
+}
+
+.sparkle.two {
+  top: 180px;
+  right: 39px;
+  font-size: 24px;
+  animation-delay: 1.5s;
+}
+
+.sparkle.three {
+  top: 265px;
+  left: 82px;
+  font-size: 16px;
+  animation-delay: 2.5s;
+}
+
+@keyframes mirrorShine {
+  0%,100% {
+    filter: brightness(.85);
+  }
+  50% {
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes twinkle {
+  0%,100% {
+    opacity: .25;
+    transform: scale(.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes ambientLight {
+  0%,100% {
+    opacity: .4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* SIGNATURE TYPOGRAPHY */
 
 .tag {
-  color: #ffffff;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 6px;
-  margin-bottom: 35px;
-  text-shadow: 0 2px 10px black;
+  margin: 10px 0 25px;
 }
 
 h1 {
   font-family: 'RetroSignature', 'Allura', cursive;
-  font-size: clamp(85px, 19vw, 145px);
+  font-size: clamp(70px, 15vw, 130px);
   font-weight: normal;
-  line-height: 0.9;
-  color: #ffffff;
-  margin: 25px 0;
-  text-shadow: 0 3px 15px rgba(0,0,0,.7);
+  line-height: .95;
+  color: #fff5ed;
+  margin: 20px 0;
+  text-shadow: 0 3px 20px rgba(0,0,0,.35);
+}
+
+.gold-line {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto;
+  background: #b99b8a;
 }
 
 h2 {
-  color: #ffffff;
-  font-weight: 400;
-  font-size: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 27px;
+  line-height: 1.4;
   letter-spacing: 4px;
-  line-height: 1.6;
-  text-transform: uppercase;
 }
 
 .hero h2 {
-  font-size: 16px;
-  letter-spacing: 5px;
-  margin-top: 55px;
-  text-shadow: 0 2px 10px black;
+  color: #fff5ed;
+  text-transform: uppercase;
 }
 
 p {
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: 13px;
   font-weight: 300;
-}
-
-.hero p {
-  text-shadow: 0 2px 10px black;
+  line-height: 1.9;
 }
 
 .date {
   font-size: 12px;
-  font-weight: 500;
   letter-spacing: 3px;
   margin: 25px 0;
 }
 
-/* EVENT DETAILS */
+/* SECOND PAGE */
+
+.second-page {
+  position: relative;
+  min-height: 750px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #100305;
+  padding: 60px 20px;
+  margin: 0;
+  border: none;
+}
+
+.second-video {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+.second-video iframe {
+  width: 345px;
+  max-width: 100%;
+  height: 713px;
+  border: none;
+}
+
+.second-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.25);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.second-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  color: #ffffff;
+  text-shadow: 0 2px 12px black;
+  pointer-events: none;
+}
+
+.second-content a {
+  pointer-events: auto;
+}
+
+.second-content h2 {
+  font-family: 'RetroSignature', 'Allura', cursive;
+  font-size: clamp(55px, 12vw, 85px);
+  font-weight: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #ffffff;
+}
+
+/* OTHER SECTIONS */
 
 section {
-  background: #121212;
-  color: #ffffff;
+  background: #110608;
+  color: #fff5ed;
   margin: 25px 18px;
-  padding: 45px 22px;
-  border: 1px solid #75201e;
+  padding: 50px 22px;
+  border: 1px solid #65242a;
 }
 
 section h2 {
   font-family: 'RetroSignature', 'Allura', cursive;
-  font-size: 45px;
+  font-size: 48px;
   font-weight: normal;
-  text-transform: none;
   letter-spacing: 0;
-  color: #ffffff;
+  text-transform: none;
   margin-top: 0;
 }
 
 .details {
+  font-size: 20px;
   font-weight: 500;
-  letter-spacing: 3px;
-  font-size: 16px;
+  letter-spacing: 4px;
 }
 
 /* BUTTONS */
@@ -166,23 +382,23 @@ a.button {
   display: inline-block;
   margin-top: 20px;
   padding: 16px 28px;
-  background: rgba(0,0,0,.35);
-  color: #ffffff;
+  border: 1px solid #e8d4c7;
+  background: rgba(0,0,0,.25);
+  color: #fff5ed;
   text-decoration: none;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 3px;
-  border: 1px solid #ffffff;
-  transition: 0.3s ease;
+  transition: .3s ease;
 }
 
 a.button:hover {
-  background: #ffffff;
-  color: #111111;
+  background: #fff5ed;
+  color: #210609;
 }
 
 footer {
-  padding: 35px 15px;
+  padding: 40px 15px;
   color: #b89995;
   font-size: 10px;
   letter-spacing: 3px;
@@ -192,26 +408,42 @@ footer {
 /* MOBILE VIEW */
 
 @media(max-width:600px) {
-  .hero {
-    min-height: 750px;
-    padding: 50px 15px;
+
+  .disco-wrap {
+    width: 280px;
+    height: 310px;
+  }
+
+  .disco-ball {
+    width: 225px;
+    height: 225px;
   }
 
   h1 {
-    font-size: clamp(75px, 20vw, 105px);
+    font-size: clamp(65px, 18vw, 105px);
   }
 
   .hero h2 {
-    font-size: 14px;
-    letter-spacing: 4px;
+    font-size: 22px;
+    letter-spacing: 3px;
   }
 
   .tag {
-    letter-spacing: 4px;
+    letter-spacing: 5px;
   }
 
   section h2 {
-    font-size: 40px;
+    font-size: 43px;
+  }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -221,21 +453,24 @@ footer {
 <body>
 <main>
 
-<!-- BIRTHDAY INVITATION -->
+<!-- PAGE 1: BIRTHDAY INVITATION -->
 
 <div class="hero">
 
-  <div class="video-frame">
+  <div class="light-rays"></div>
 
-    <iframe
-      src="https://assets.pinterest.com/ext/embed.html?id=279926933086618468"
-      height="714"
-      width="345"
-      frameborder="0"
-      scrolling="no"
-      allow="autoplay; fullscreen"
-      title="Disco Ball Video">
-    </iframe>
+  <div class="disco-wrap" aria-hidden="true">
+
+    <div class="disco-string"></div>
+    <div class="disco-cap"></div>
+
+    <div class="disco-ball">
+      <div class="mirror-tiles" id="mirrorTiles"></div>
+    </div>
+
+    <div class="sparkle one">✦</div>
+    <div class="sparkle two">✦</div>
+    <div class="sparkle three">✦</div>
 
   </div>
 
@@ -245,9 +480,11 @@ footer {
 
     <h1>Ann<br>Carolino</h1>
 
+    <div class="gold-line"></div>
+
     <h2>
       THE 1980s<br>
-      BIRTHDAY
+      BIRTHDAY BASH
     </h2>
 
     <p class="date">
@@ -256,7 +493,7 @@ footer {
 
     <p>
       Neon lights, retro vibes,<br>
-      and classic 80s energy!<br>
+      and classic 80s energy.<br>
       Let's celebrate and make<br>
       unforgettable memories.
     </p>
@@ -269,35 +506,58 @@ footer {
 
 </div>
 
-<!-- SAVE THE DATE -->
+<!-- PAGE 2: SAVE THE DATE -->
 
-<section id="details">
+<section id="details" class="second-page">
 
-  <h2>Save the Date!</h2>
+  <div class="second-video">
 
-  <p class="details">DECEMBER 19</p>
+    <iframe
+      src="https://assets.pinterest.com/ext/embed.html?id=279926933086618527"
+      height="713"
+      width="345"
+      frameborder="0"
+      scrolling="no"
+      allow="autoplay; fullscreen"
+      title="Birthday Video Background">
+    </iframe>
 
-  <p class="details">8:00 PM</p>
+  </div>
 
-  <p>
-    <b>CORK ELITE — ROOF DECK</b><br>
-    W Fifth Building, 5th Avenue corner 32nd Street,<br>
-    Bonifacio Global City, Taguig City
-  </p>
+  <div class="second-content">
 
-  <a class="button"
-    href="https://www.google.com/maps/search/?api=1&query=Cork+Elite+Roof+Deck+BGC+Taguig"
-    target="_blank" rel="noopener">
-    FIND THE VENUE
-  </a>
+    <h2>Save the Date</h2>
+
+    <p class="details">DECEMBER 19</p>
+
+    <p class="details">8:00 PM</p>
+
+    <div class="gold-line"></div>
+
+    <p>
+      <b>CORK ELITE — ROOF DECK</b><br>
+      W Fifth Building,<br>
+      5th Avenue corner 32nd Street,<br>
+      Bonifacio Global City, Taguig City
+    </p>
+
+    <a class="button"
+      href="https://www.google.com/maps/search/?api=1&query=Cork+Elite+Roof+Deck+BGC+Taguig"
+      target="_blank" rel="noopener">
+      FIND THE VENUE
+    </a>
+
+  </div>
 
 </section>
 
-<!-- DRESS CODE -->
+<!-- PAGE 3: DRESS CODE -->
 
 <section>
 
   <h2>Dress Like the 80s!</h2>
+
+  <div class="gold-line"></div>
 
   <p>
     Think neon colors, denim jackets,
@@ -311,11 +571,13 @@ footer {
 
 </section>
 
-<!-- RSVP -->
+<!-- PAGE 4: RSVP -->
 
 <section>
 
   <h2>Are You Coming?</h2>
+
+  <div class="gold-line"></div>
 
   <p>
     Let us know if you'll be joining
@@ -336,10 +598,52 @@ footer {
 
 <footer>
   REWIND THE MUSIC. RELIVE THE MAGIC.<br>
-  ANN CAROLINO • 1980s BIRTHDAY
-
+  ANN CAROLINO • 1980s BIRTHDAY BASH
 </footer>
 
 </main>
+
+<!-- GENERATE DISCO BALL MIRROR TILES -->
+
+<script>
+
+const mirrorTiles = document.getElementById('mirrorTiles');
+
+const colors = [
+  '#290307',
+  '#49070d',
+  '#740b15',
+  '#9e1420',
+  '#c82d36',
+  '#e74d49',
+  '#ff8270',
+  '#f6b2a1',
+  '#651019',
+  '#ab2931',
+  '#3c080d'
+];
+
+for (let i = 0; i < 784; i++) {
+
+  const tile = document.createElement('div');
+
+  tile.className = 'mirror-tile';
+
+  tile.style.setProperty(
+    '--tile-color',
+    colors[Math.floor(Math.random() * colors.length)]
+  );
+
+  tile.style.setProperty(
+    '--delay',
+    `${Math.random() * 6}s`
+  );
+
+  mirrorTiles.appendChild(tile);
+
+}
+
+</script>
+
 </body>
 </html>
